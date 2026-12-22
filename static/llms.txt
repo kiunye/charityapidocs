@@ -8,18 +8,18 @@ Errors use one JSON shape: `{"error": {"message": "...", "code": "...", "details
 
 ## Docs
 
-- [Introduction](https://docs.charityapi.org/main.html): base URL, authentication summary and rate limits
-- [Authentication](https://docs.charityapi.org/authentication.html): Bearer and apikey headers, live vs test keys
-- [Errors](https://docs.charityapi.org/errors.html): error envelope and the stable error codes
-- [Organizations](https://docs.charityapi.org/organizations.html): list new organizations, get by EIN, search, autocomplete and the data dictionary
-- [Public Charity Check](https://docs.charityapi.org/public_charity_check.html): true/false check that an EIN is a current public charity
-- [API Keys](https://docs.charityapi.org/keys.html): inspect the key making the request
-- [Data Imports](https://docs.charityapi.org/data_imports.html): status of the monthly IRS data imports
-- [NTEE Codes](https://docs.charityapi.org/ntee_codes.html): look up nonprofit activity classification codes
+- [Introduction](https://docs.charityapi.org/main.md): base URL, authentication summary and rate limits
+- [Authentication](https://docs.charityapi.org/authentication.md): Bearer and apikey headers, live vs test keys
+- [Errors](https://docs.charityapi.org/errors.md): error envelope and the stable error codes
+- [Organizations](https://docs.charityapi.org/organizations.md): list new organizations, get by EIN, search, autocomplete and the data dictionary
+- [Public Charity Check](https://docs.charityapi.org/public_charity_check.md): true/false check that an EIN is a current public charity
+- [API Keys](https://docs.charityapi.org/keys.md): inspect the key making the request
+- [Data Imports](https://docs.charityapi.org/data_imports.md): status of the monthly IRS data imports
+- [NTEE Codes](https://docs.charityapi.org/ntee_codes.md): look up nonprofit activity classification codes
 
 ## MCP
 
-- [MCP Server](https://docs.charityapi.org/mcp.html): connect agents at `https://api.charityapi.org/mcp` using OAuth 2.0 or a Bearer API key; 11 tools covering search, lookup, charity checks, NTEE codes and data imports
+- [MCP Server](https://docs.charityapi.org/mcp.md): connect agents at `https://api.charityapi.org/mcp` using OAuth 2.0 or a Bearer API key; six read-only tools covering search, EIN lookup, deductibility checks, new nonprofits, NTEE codes and usage
 
 ## Machine-readable
 
