@@ -70,8 +70,13 @@ defmodule Charityapidocs.MixProject do
   end
 
   # Copies machine-readable files (openapi.yaml, llms.txt) from static/ into
-  # the generated site so they are served from the docs root.
+  # the generated site so they are served from the docs root. Each page's
+  # Markdown source goes next to its HTML (mcp.html, mcp.md) for llms.txt to link.
   defp copy_static(_args) do
     File.cp_r!("static", "doc")
+
+    for path <- @guides ++ @endpoints do
+      File.cp!(path, Path.join("doc", path |> Path.basename() |> String.downcase()))
+    end
   end
 end

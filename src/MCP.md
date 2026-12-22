@@ -4,7 +4,7 @@ CharityAPI.org runs a [Model Context Protocol](https://modelcontextprotocol.io) 
 
 Endpoint: `POST https://api.charityapi.org/mcp`
 
-The server speaks JSON-RPC 2.0 over HTTP and implements MCP protocol version `2024-11-05`. It supports the `initialize`, `tools/list` and `tools/call` methods. `GET /mcp` returns `405`; the endpoint is POST-only.
+The server speaks JSON-RPC 2.0 over HTTP and supports MCP protocol versions `2026-07-28`, `2025-11-25` and `2025-06-18`. Tools are available through the `tools/list` and `tools/call` methods. `GET /mcp` returns `405`; the endpoint is POST-only.
 
 ## Connecting
 
@@ -59,23 +59,18 @@ OAuth access is rate limited to 100 requests/minute per user; see [Rate Limits](
 
 ## Tools
 
-The server exposes 11 tools. Each maps to a REST endpoint and returns the same data.
+The server exposes six read-only tools.
 
-Tool | Arguments | REST equivalent
+Tool | Arguments | What it returns
 ---- | --------- | ---------------
-get_organizations_since | `since` (required, `YYYY-MM-DD`) | [List Nonprofit Organizations](organizations.html)
-get_organization_by_ein | `ein` (required, 9 digits) | [Get Nonprofit Organization By EIN](organizations.html)
-get_organization_schema | none | [Organization Schema](organizations.html)
-search_organizations | `term` (required), `state`, `city`, `cache` | [Search](organizations.html)
-search_organizations_empty | none | Returns a single null result; useful for testing a connection
-autocomplete_organizations | `term` (required), `cache` | [Autocomplete](organizations.html)
-check_public_charity_status | `ein` | [Public Charity Check](public_charity_check.html)
-get_ntee_code | `code` (required, e.g. `A01`) | [NTEE Codes](ntee_codes.html)
-list_ntee_codes | none | [NTEE Codes](ntee_codes.html)
-get_dataimport_status | `id` (required; an import ID or `recent`) | [Data Imports](data_imports.html)
-get_current_key_info | none | [API Keys](keys.html)
+search_nonprofits | `query` (required, at least 3 characters), `state`, `city`, `limit` (default 10, max 25) | Summary rows for matching organizations
+get_nonprofit | `ein` (required) | The full IRS record, with the same fields as [Get Nonprofit Organization By EIN](organizations.html)
+check_deductibility | `ein` (required) | Whether the organization is a public charity, and its IRS deductibility code
+list_nonprofits_added_since | `since` (required, `YYYY-MM-DD`), `cursor`, `limit` (default 50, max 100) | Organizations first seen on or after a date, oldest first
+get_ntee_code | `code` (required, e.g. `A01`) | The meaning of an [NTEE code](ntee_codes.html)
+get_my_usage | none | How you are authenticated, your rate limit and, for API keys, your request count
 
-Set `cache` to `"false"` on the search tools to bypass the cache.
+When `list_nonprofits_added_since` returns a `next_cursor`, pass it back as `cursor` with the same `since` to get the next page.
 
 ## Example
 
@@ -92,7 +87,7 @@ curl -X POST "https://api.charityapi.org/mcp" \
     "id": 1,
     "method": "tools/call",
     "params": {
-      "name": "check_public_charity_status",
+      "name": "check_deductibility",
       "arguments": { "ein": "474262060" }
     }
   }'
